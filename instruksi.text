@@ -1,0 +1,30 @@
+Panduan Penggunaan Aplikasi Sistem Peminjaman DVD Film
+1. Menjalankan Aplikasi
+Buka file program Python melalui Visual Studio Code, kemudian klik Run Python File. Tunggu hingga tampilan menu utama muncul.
+
+2. Melihat Daftar DVD
+Sebelum melakukan peminjaman, pilih menu 1 untuk melihat daftar film. Perhatikan nomor DVD, judul film, stok yang tersedia, dan harga sewanya.
+
+3. Mendaftarkan Anggota
+Jika belum terdaftar, pilih menu 4. Masukkan kode anggota, nama, dan jenis anggota sesuai permintaan program. Pastikan kode anggota belum pernah digunakan.
+
+4. Melakukan Peminjaman
+Pilih menu 5, kemudian masukkan kode anggota yang sudah terdaftar. Masukkan nomor DVD berdasarkan daftar film, lalu tentukan jumlah DVD yang ingin dipinjam. Pastikan jumlah yang dimasukkan tidak melebihi stok tersedia. Setelah berhasil, catat kode transaksi yang diberikan.
+
+5. Melihat Peminjaman Aktif
+Pilih menu 8 untuk memeriksa transaksi yang masih berjalan. Gunakan kode transaksi yang ditampilkan sebagai acuan saat melakukan pengembalian.
+
+6. Melakukan Pengembalian DVD
+Pilih menu 6, kemudian masukkan kode transaksi yang ingin dikembalikan. Masukkan lama peminjaman dalam satuan hari. Program akan menghitung biaya sewa dan denda secara otomatis jika peminjaman melebihi 7 hari. Periksa bukti pengembalian yang ditampilkan.
+
+7. Memeriksa Riwayat Transaksi
+Pilih menu 9 untuk melihat transaksi yang pernah dilakukan, baik yang sudah selesai maupun yang masih tercatat dalam riwayat.
+
+8. Memeriksa Stok DVD
+Pilih menu 10 untuk melihat kondisi stok setiap film. Periksa status tersedia, menipis, atau habis sebelum melakukan peminjaman berikutnya.
+
+9. Menggunakan Menu Lainnya
+Menu 2 dapat digunakan untuk menambahkan DVD baru, menu 3 untuk melihat anggota, menu 7 untuk mencari film berdasarkan judul, menu 11 untuk mencoba fitur tambahan, dan menu 12 untuk menjalankan simulasi label.
+
+10. Mengakhiri Penggunaan Aplikasi
+Setelah semua kegiatan selesai, pilih menu 0 untuk keluar dari aplikasi.
