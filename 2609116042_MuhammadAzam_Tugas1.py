@@ -1,6 +1,5 @@
 # ==========================================================
 # PROGRAM SISTEM MANAJEMEN PERPUSTAKAAN
-# Bahasa: Python | Kapasitas: 20 buku | Satu file
 # ==========================================================
 
 from decimal import Decimal, InvalidOperation
