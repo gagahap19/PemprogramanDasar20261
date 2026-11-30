@@ -1,5 +1,15 @@
 # PemprogramanDasar20261
 
+## IDENTITAS
+
+Nama: Nabilah Rahmadhani
+
+NIM: 2609116041
+
+Matkul: DDP
+
+## DESKRIPSI
+Program Sistem Manajemen Inventaris dan Gudang merupakan aplikasi berbasis konsol menggunakan Python untuk mengelola data barang, memantau stok, mencari dan mengurutkan barang, serta mencatat transaksi pembelian. Program ini juga menyediakan fitur denah dan pencarian rute gudang menggunakan matriks dan rekursi, serta menerapkan berbagai konsep dasar pemrograman Python.
 
 ## OUTPUT MENU 1
 <img width="479" height="294" alt="image" src="https://github.com/user-attachments/assets/fa36bba5-cf7b-42fc-850b-65dd66d3a03c" />
