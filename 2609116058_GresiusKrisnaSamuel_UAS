@@ -1,0 +1,322 @@
+# Studi Kasus: Kas & Perlengkapan UKM Kampus
+
+# Konstanta flag (bitwise)
+FLAG_AKTIF = 1       # 001
+FLAG_PRIORITAS = 2   # 010
+FLAG_CEK_STOK = 4    # 100
+
+BATAS_MIN = 0
+BATAS_MAX = 1000000
+STOK_MINIMAL = 5
+INT_MAKS_32 = 2147483647  # kapasitas maksimum int 32-bit
+
+
+def garis():
+    print("-" * 76)
+
+
+def rupiah(angka):
+    return f"{angka:,.0f}".replace(",", ".")
+
+
+def label_flag(flag):
+    status = []
+    if flag & FLAG_AKTIF:
+        status.append("AKTIF")
+    if flag & FLAG_PRIORITAS:
+        status.append("PRIORITAS")
+    if flag & FLAG_CEK_STOK:
+        status.append("CEK_STOK")
+    return ", ".join(status) if status else "NORMAL"
+
+
+def tampil_data(nama_item, unit, biaya, flag):
+    garis()
+    print(f"{'No':<4}{'Item / Divisi':<18}{'Unit':>6}{'Biaya (Rp)':>14}  {'Bin':<3}   Status")
+    garis()
+    for i in range(len(nama_item)):
+        biaya_rp = float(biaya[i])  # casting eksplisit int -> float
+        print(f"{i + 1:<4}{nama_item[i]:<18}{unit[i]:>6}{rupiah(biaya_rp):>14}  "
+              f"{flag[i]:03b}   {label_flag(flag[i])}")
+    garis()
+
+
+def tampil_matriks(nama_item, matriks, kegiatan):
+    garis()
+    header = f"{'Item / Divisi':<18}"
+    for k in kegiatan:
+        header += f"{k:>10}"
+    header += f"{'Total':>8}"
+    print(header)
+    garis()
+
+    total_semua = 0
+    for i in range(len(nama_item)):  # nested loop baca matriks 2D
+        total_baris = 0
+        baris = f"{nama_item[i]:<18}"
+        for j in range(len(kegiatan)):
+            total_baris += matriks[i][j]
+            baris += f"{matriks[i][j]:>10}"
+        baris += f"{total_baris:>8}"
+        print(baris)
+        total_semua += total_baris
+
+    garis()
+    print(f"Total unit di semua kegiatan: {total_semua}")
+
+
+def linear_search(nama_item, cari):
+    target = cari.strip().lower()  # manipulasi string
+    for i in range(len(nama_item)):
+        if nama_item[i].lower() == target:
+            return i
+    return -1
+
+
+def tukar_data(i, j, nama_item, unit, biaya, flag, matriks):
+    nama_item[i], nama_item[j] = nama_item[j], nama_item[i]
+    unit[i], unit[j] = unit[j], unit[i]
+    biaya[i], biaya[j] = biaya[j], biaya[i]
+    flag[i], flag[j] = flag[j], flag[i]
+    matriks[i], matriks[j] = matriks[j], matriks[i]
+
+
+def bubble_sort_biaya(nama_item, unit, biaya, flag, matriks):
+    n = len(biaya)
+    for i in range(n - 1):
+        for j in range(n - 1 - i):
+            if biaya[j] > biaya[j + 1]:
+                tukar_data(j, j + 1, nama_item, unit, biaya, flag, matriks)
+
+
+def selection_sort_unit(nama_item, unit, biaya, flag, matriks):
+    n = len(unit)
+    for i in range(n - 1):
+        idx_min = i
+        for j in range(i + 1, n):
+            if unit[j] < unit[idx_min]:
+                idx_min = j
+        if idx_min != i:
+            tukar_data(i, idx_min, nama_item, unit, biaya, flag, matriks)
+
+
+def hitung_rekursif(unit, biaya, idx, kedalaman):
+    # Tiap pemanggilan bikin stack frame baru: idx, kedalaman, subtotal
+    # punya sendiri, dan frame dilepas begitu fungsi return.
+    jarak = "  " * (kedalaman - 1)
+
+    # base case
+    if idx == len(unit):
+        print(f"{jarak}[depth {kedalaman}] base case -> return 0")
+        return 0.0
+
+    subtotal = float(unit[idx]) * float(biaya[idx])
+    print(f"{jarak}[depth {kedalaman}] masuk : {unit[idx]} x {rupiah(biaya[idx])} = {rupiah(subtotal)}")
+
+    total = subtotal + hitung_rekursif(unit, biaya, idx + 1, kedalaman + 1)
+
+    print(f"{jarak}[depth {kedalaman}] keluar: total sementara = {rupiah(total)}")
+    return total
+
+
+def cek_batas_unit(nilai):
+    # nilai balik True kalau masih dalam batas kapasitas
+    return BATAS_MIN <= nilai <= BATAS_MAX
+
+
+def minta_angka(pesan, bawah, atas):
+    # do-while: Python nggak punya do-while, jadi ditiru pakai while True
+    # (badan loop jalan minimal 1x, kondisi berhenti dicek di akhir).
+    percobaan = 0
+    while True:
+        percobaan += 1
+        teks = input(f"{pesan} [{percobaan}/3]: ").strip()
+        if teks.isdigit() and bawah <= int(teks) <= atas:
+            return int(teks)
+        print(f"Input harus angka {bawah}-{atas}.")
+        if percobaan >= 3:  # kondisi berhenti
+            break
+    return None
+
+
+def menu_hitung(unit, biaya, flag):
+    print("\n--- Jejak Rekursi (Call Stack) ---")
+    # parameter aktual (unit, biaya, 0, 1) dikirim ke parameter formal
+    # (unit, biaya, idx, kedalaman) milik hitung_rekursif
+    total_dana = hitung_rekursif(unit, biaya, 0, 1)
+
+    # while untuk hitung total unit
+    total_unit = 0
+    k = 0
+    while k < len(unit):
+        total_unit += unit[k]
+        k += 1
+
+    rata_float = total_dana / total_unit   # casting implisit (hasil otomatis float)
+    rata_int = int(rata_float)             # casting eksplisit (desimal terpotong)
+    uji_presisi = 0.1 + 0.2
+    precedence_1 = 100000 + 20000 * 2 - 10000 / 2
+    precedence_2 = (100000 + 20000) * 2 - 10000 / 2
+    gabung_flag = flag[0] | flag[1]
+    cek_logika = ((gabung_flag & FLAG_AKTIF) != 0) and (total_unit > 0)
+
+    print(f"\nTotal dana (rekursif)  : Rp {rupiah(total_dana)}")
+    print(f"Total unit             : {total_unit}")
+    print(f"Muat di int 32-bit?    : {int(total_dana) <= INT_MAKS_32}")
+    print(f"Rata-rata/unit (float) : Rp {rata_float:.2f}")
+    print(f"Rata-rata/unit (int)   : Rp {rata_int}")
+    print(f"Presisi 0.1 + 0.2      : {uji_presisi:.17f} (sama dengan 0.3? {uji_presisi == 0.3})")
+    print(f"Precedence             : {precedence_1:.0f} (tanpa kurung) | {precedence_2:.0f} (dengan kurung)")
+    print(f"Bitwise OR item 1 & 2  : {gabung_flag} ({label_flag(gabung_flag)}) | Logika: {cek_logika}")
+
+
+def menu_update(nama_item, unit, flag, biaya, matriks, kegiatan):
+    tampil_data(nama_item, unit, biaya, flag)
+    n = len(nama_item)
+
+    # Python nggak punya goto, jadi label & goto ditiru pakai variabel `label`.
+    # Lompatan dibatasi: maju ke langkah berikutnya, atau ke BATAL.
+    label = "PILIH_ITEM"
+    i = 0
+    j = 0
+    nilai = 0
+
+    while True:
+        if label == "PILIH_ITEM":
+            no = minta_angka(f"Nomor item (1-{n})", 1, n)
+            if no is None:
+                label = "BATAL"            # goto BATAL
+            else:
+                i = no - 1
+                label = "PILIH_KEGIATAN"   # goto PILIH_KEGIATAN
+
+        elif label == "PILIH_KEGIATAN":
+            for k in range(len(kegiatan)):
+                print(f"{k + 1}. {kegiatan[k]}")
+            kg = minta_angka(f"Nomor kegiatan (1-{len(kegiatan)})", 1, len(kegiatan))
+            if kg is None:
+                label = "BATAL"            # goto BATAL
+            else:
+                j = kg - 1
+                label = "INPUT_UNIT"       # goto INPUT_UNIT
+
+        elif label == "INPUT_UNIT":
+            nilai = minta_angka(f"Unit baru {nama_item[i]} untuk {kegiatan[j]} "
+                                f"({BATAS_MIN}-{BATAS_MAX})", BATAS_MIN, BATAS_MAX)
+            if nilai is None:
+                label = "BATAL"            # goto BATAL
+            else:
+                label = "SIMPAN"           # goto SIMPAN
+
+        elif label == "SIMPAN":
+            total_baru = unit[i] - matriks[i][j] + nilai
+            if not cek_batas_unit(total_baru):
+                print(f"Total unit jadi {total_baru}, melebihi batas {BATAS_MAX}.")
+                label = "BATAL"            # goto BATAL
+                continue
+
+            unit_lama = unit[i]
+            matriks[i][j] = nilai
+            unit[i] = total_baru
+
+            # flag CEK_STOK nyala kalau unit kurang dari STOK_MINIMAL
+            if unit[i] < STOK_MINIMAL:
+                flag[i] = flag[i] | FLAG_CEK_STOK
+            else:
+                flag[i] = flag[i] & ~FLAG_CEK_STOK
+
+            print(f"Unit {nama_item[i]} berubah: {unit_lama} -> {unit[i]} | Status: {label_flag(flag[i])}")
+            return
+
+        elif label == "BATAL":
+            print("Update dibatalkan.")
+            return
+
+
+def main():
+    # array 1D
+    nama_item = ["Divisi Humas", "Divisi Logistik", "Proyektor Mini",
+                 "Sound Portable", "Spanduk Event", "Kas Seminar"]
+    biaya = [120000, 85000, 1450000, 950000, 65000, 250000]
+    flag = [
+        FLAG_AKTIF | FLAG_PRIORITAS,
+        FLAG_AKTIF,
+        FLAG_AKTIF | FLAG_CEK_STOK,
+        FLAG_AKTIF | FLAG_PRIORITAS | FLAG_CEK_STOK,
+        FLAG_AKTIF,
+        FLAG_AKTIF | FLAG_PRIORITAS,
+    ]
+
+    # array 2D: alokasi unit tiap item per kegiatan
+    kegiatan = ["OspekUKM", "Seminar", "BaktiSos"]
+    matriks = [
+        [6, 5, 4],
+        [10, 8, 10],
+        [2, 2, 0],
+        [3, 2, 1],
+        [15, 10, 10],
+        [4, 5, 3],
+    ]
+
+    # unit = total alokasi per item, jadi selalu sinkron dengan matriks
+    unit = [sum(baris) for baris in matriks]
+
+    putaran = 0  # variabel dinamis
+
+    while True:
+        putaran += 1
+        print("\n=== KAS & PERLENGKAPAN UKM KAMPUS UNMUL ===")
+        print(f"Putaran ke-{putaran} | Batas unit: {BATAS_MIN} - {BATAS_MAX}")
+        print("1. Tampilkan data & bitwise")
+        print("2. Tampilkan matriks kegiatan")
+        print("3. Cari item (linear search)")
+        print("4. Urutkan biaya termurah (bubble sort)")
+        print("5. Urutkan unit terkecil (selection sort)")
+        print("6. Hitung rekursif, casting, presisi & precedence")
+        print("7. Update unit")
+        print("0. Keluar")
+
+        pilih = input("Pilih menu: ").strip()
+
+        if pilih == "1":
+            tampil_data(nama_item, unit, biaya, flag)
+
+        elif pilih == "2":
+            tampil_matriks(nama_item, matriks, kegiatan)
+
+        elif pilih == "3":
+            cari = input("Masukkan nama item/divisi: ")
+            idx = linear_search(nama_item, cari)
+            if idx != -1:
+                print(f"Ketemu di no {idx + 1}: {nama_item[idx]} "
+                      f"(panjang huruf: {len(nama_item[idx])}, unit: {unit[idx]}, "
+                      f"biaya: Rp {rupiah(biaya[idx])})")
+            else:
+                print("Item tidak ditemukan.")
+
+        elif pilih == "4":
+            bubble_sort_biaya(nama_item, unit, biaya, flag, matriks)
+            print("Diurutkan berdasarkan biaya (bubble sort):")
+            tampil_data(nama_item, unit, biaya, flag)
+
+        elif pilih == "5":
+            selection_sort_unit(nama_item, unit, biaya, flag, matriks)
+            print("Diurutkan berdasarkan unit (selection sort):")
+            tampil_data(nama_item, unit, biaya, flag)
+
+        elif pilih == "6":
+            menu_hitung(unit, biaya, flag)
+
+        elif pilih == "7":
+            menu_update(nama_item, unit, flag, biaya, matriks, kegiatan)
+
+        elif pilih == "0":
+            print("Selesai.")
+            break
+
+        else:
+            print("Pilihan tidak ada.")
+
+
+if __name__ == "__main__":
+    main()
