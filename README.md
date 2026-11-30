@@ -178,6 +178,8 @@ Penjelasannya:
 
 ## 13. Fungsi urutkan_jadwal()
 
+><img width="428" height="235" alt="14" src="https://github.com/user-attachments/assets/c339ddaa-7b25-425b-a0d9-7e1faa476649" />
+
 Fungsi ini digunakan untuk menggabungkan proses pengurutan tanggal dan jam reservasi.
 
 Penjelasannya:
@@ -186,6 +188,8 @@ Penjelasannya:
 - Hasilnya, jadwal pasien tersusun berdasarkan tanggal dan jam reservasi.
 
 ## 14. Fungsi hitung_pasien()
+
+><img width="299" height="158" alt="15" src="https://github.com/user-attachments/assets/2ec6cc13-e083-4947-8a75-c99f153403da" />
 
 Fungsi ini digunakan untuk menghitung jumlah seluruh pasien menggunakan konsep rekursi.
 
@@ -197,6 +201,10 @@ Penjelasannya:
 - Proses berhenti ketika seluruh data pasien sudah dihitung.
 
 ## 15. Fungsi persentase_keluhan()
+
+><img width="357" height="345" alt="16" src="https://github.com/user-attachments/assets/0de9286d-45e6-4a52-81a5-598c6e9b6655" />
+
+><img width="386" height="217" alt="17" src="https://github.com/user-attachments/assets/ef130bb9-89ab-4017-a369-be8a8507a724" />
 
 Fungsi ini digunakan untuk menghitung persentase reservasi berdasarkan jenis keluhan pasien.
 
@@ -211,6 +219,11 @@ Penjelasannya:
 
 ## 16. Fungsi tampil_pasien()
 
+><img width="311" height="375" alt="18" src="https://github.com/user-attachments/assets/2ba322a2-cc60-4b85-b43c-5d7fc2e66d00" />
+
+><img width="377" height="293" alt="19" src="https://github.com/user-attachments/assets/3f40e2e8-71a6-4f1e-8d55-bcd08dc65a1c" />
+
+
 Fungsi ini digunakan untuk menampilkan seluruh data pasien yang sudah tersimpan.
 
 Penjelasannya:
@@ -224,6 +237,10 @@ Penjelasannya:
 
 ## 17. Fungsi ubah_pasien()
 
+><img width="404" height="400" alt="20" src="https://github.com/user-attachments/assets/71018491-fcdf-4495-9cfc-facc9a5905d9" />
+
+><img width="287" height="154" alt="21" src="https://github.com/user-attachments/assets/19a7b3b7-47b4-4805-aba1-934906a9db7f" />
+
 Fungsi ini digunakan untuk mengubah data pasien yang sudah tersimpan.
 
 Penjelasannya:
@@ -236,6 +253,8 @@ Penjelasannya:
 
 ## 18. Fungsi hapus_pasien()
 
+><img width="361" height="366" alt="22" src="https://github.com/user-attachments/assets/a2cc483e-5808-4578-87ed-7c8477ecb476" />
+
 Fungsi ini digunakan untuk menghapus data pasien berdasarkan kode pasien.
 
 Penjelasannya:
@@ -246,6 +265,8 @@ Penjelasannya:
 - Jika pengguna membatalkan, data pasien tetap tersimpan.
 
 ## 19. Fungsi menu()
+
+><img width="326" height="202" alt="23" src="https://github.com/user-attachments/assets/cf1f97b5-589c-452d-9071-9e71c85cbe3f" />
 
 Fungsi ini digunakan untuk menampilkan pilihan menu utama program.
 
@@ -260,6 +281,8 @@ Fungsi ini membantu pengguna memilih fitur yang ingin dijalankan.
 
 ## 20. Program Utama
 
+><img width="403" height="372" alt="24" src="https://github.com/user-attachments/assets/195c834d-1212-4489-9702-dee3246fb156" />
+
 Bagian ini merupakan bagian yang mengatur jalannya seluruh program.
 
 Penjelasannya:
@@ -270,3 +293,39 @@ Penjelasannya:
 - Jika pengguna memilih menu 1 sampai 4, program menjalankan fungsi sesuai pilihan.
 - Jika pengguna memilih menu 5, `break` digunakan untuk menghentikan perulangan dan mengakhiri program.
 - Jika pilihan tidak sesuai, program menampilkan pesan bahwa pilihan tidak valid.
+
+# HASIL
+
+1.Tampilan utama
+
+><img width="292" height="197" alt="25" src="https://github.com/user-attachments/assets/32fd5a73-df56-406a-962d-33ea79913d3e" />
+
+2.Jika memilih Pilihan 1.Tambah Reservasi Pasien
+
+><img width="325" height="413" alt="26" src="https://github.com/user-attachments/assets/32481a9f-3bcd-4d48-81e1-a76a66aba23a" />
+
+3.Jika memilih Pilihan 2.Tampilkan Data Pasien
+
+><img width="644" height="265" alt="27" src="https://github.com/user-attachments/assets/e7182e81-a61f-447c-a8de-a4a1318fb944" />
+
+4.Jika memilih 3.Ubah data pasien
+
+><img width="311" height="303" alt="28" src="https://github.com/user-attachments/assets/ae1443cb-624b-4b50-90c0-43da15d0532a" />
+
+5.Jika memilih 3.Hapus data pasien
+
+><img width="308" height="232" alt="29" src="https://github.com/user-attachments/assets/11bf4eb4-a696-4e6c-8f5c-a80d7c3be7d5" />
+
+6.Jika gagal keluar dari program
+
+><img width="291" height="179" alt="30" src="https://github.com/user-attachments/assets/4c96829b-388b-4f52-8233-8927dbce0f82" />
+
+7.Berhasil keluar dari program
+
+><img width="310" height="217" alt="31" src="https://github.com/user-attachments/assets/125d2a53-7534-4db5-a08c-e90fe6865148" />
+
+
+
+
+
+
